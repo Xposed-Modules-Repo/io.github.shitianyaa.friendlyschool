@@ -33,7 +33,7 @@
 ## 兼容与版本
 
 - Android 8.0（API 26）及以上；使用支持 **libxposed API 102** 的 LSPosed 框架。
-- 模块包名：`io.github.shitianyaa.friendlyschool`；当前版本：`2.5.3`（versionCode `16`）。
+- 模块包名：`io.github.shitianyaa.friendlyschool`；当前版本：`2.5.4`（versionCode `17`）。
 - 版本变更见 [更新日志](https://github.com/shitianyaa/FriendlySchool/blob/main/CHANGELOG.md)。
 - **仅 LSPosed 入口**：不提供桌面入口，请在 LSPosed 管理器中启用并管理模块。
 - 旧包名 `com.yiran.friendlyschool` 与本包可并存。迁移时先停用旧模块，再启用本模块并重启目标 App，避免重复 Hook。
@@ -91,7 +91,8 @@ WakeUp 和光影边框更新到尚未适配的版本后，首次启动可能仍�
 （禁漫，成人内容站点客户端）
 
 - **WebView 层去广告**：清空广告缓存，按接口路径拦截广告请求。个人中心的消息广告素材为空时，自动关掉对应的空弹窗；
-- **免广告分支**：通过客户端的 `ad_free` 显示标志跳过纯广告封面，避免补签卡在空广告上。个人中心与赞助购买页显示真实会员状态和有效期；
+- **免广告分支**：客户端统一按免广告状态处理启动封面和补签。个人中心和赞助购买页可能显示「超級JM人」或已开通免广告。实际权益、余额和有效期以服务端为准；
+- **启动与登录**（`2.1.15`）：选线后直接进入年龄确认。自动登录遇到断网或超时时，沿用应用自身的登录流程，最多重试 3 次。主动退出或登录被拒绝时停止重试；
 - **自动每日签到**：用你自己的账号调官方接口签到，结果会在 App 内弹一条提示（`AUTO_CHECK_IN` 可关）。
 
 ### 光影边框 · `com.dengziwl.bk`
